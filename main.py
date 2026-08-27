@@ -1,61 +1,63 @@
 import csv
 import os
 
-name=input("enter student full name:")
-subjects=["python","database","Math","english","computer"]
-marks=[]
+name = input("Enter student full name: ")
+
+subjects = ["Python", "Database", "Math", "English", "Computer"]
+grade_points = []
 
 for subject in subjects:
-    mark=float(input(f"enter marks for {subject}:"))
-    marks.append(mark)
+    mark = float(input(f"Enter marks for {subject}: "))
 
-total=sum(marks)
-average=total/len(marks)
+    if mark >= 90:
+        grade = "A+"
+        point = 10
+    elif mark >= 80:
+        grade = "A"
+        point = 9
+    elif mark >= 70:
+        grade = "B"
+        point = 8
+    elif mark >= 60:
+        grade = "C"
+        point = 7
+    elif mark >= 50:
+        grade = "D"
+        point = 6
+    else:
+        grade = "F"
+        point = 0
 
+    grade_points.append(point)
 
-if average>=90:
-    grade="A+"
-elif average>=80:
-    grade="A"
-elif average>=70:
-    grade="B"
-elif average>=60:
-    grade="B+"
-elif average>=50:
-    grade="D"
-else:
-    grade="F"
+# Calculate CGPA
+cgpa = sum(grade_points) / len(grade_points)
 
+# Result
+result = "Pass" if cgpa >= 4 else "Fail"
 
-result="pass" if average >=40 else "fail"
+print(f"\nStudent Name : {name}")
+print(f"CGPA         : {cgpa:.2f}")
+print(f"Result       : {result}")
 
-print(f"student name : {name}")
-print(f"total marks  :{total}")
-print(f"average      : {average:2f}")
-print(f"grade        :{grade}")
-print(f"result       : {result}")
+# Save to CSV
+file_name = "student_results.csv"
+file_exists = os.path.exists(file_name)
 
-file_name="student_results.csv"
-file_exists=os.path.exists(file_name)
-
-with open(file_name, "a",newline="") as file:
-    writer=csv.writer(file)
+with open(file_name, "a", newline="") as file:
+    writer = csv.writer(file)
 
     if not file_exists:
-        writer.writerow(
-            "student Name",
-            "total Marks",
-            "average",
-            "grade",
-            "result"
-        )
+        writer.writerow([
+            "Student Name",
+            "CGPA",
+            "Result"
+        ])
 
     writer.writerow([
         name,
-        total,
-        round(average,2),
-        grade,
+        round(cgpa, 2),
         result
     ])
 
-print("\n result has been saved to student_results.csv")
+print("\nResult has been saved to student_results.csv")
